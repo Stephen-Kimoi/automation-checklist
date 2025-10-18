@@ -470,7 +470,7 @@ class ICPProjectEvaluator:
         else:
             commit_span_months = 0
         
-        # Scoring system: 0-3 scale based on months with commits
+        # Scoring system: 0-4 scale based on months with commits
         if months_with_commits == 0:
             score = 0
             score_description = "0 - no commits"
@@ -480,7 +480,7 @@ class ICPProjectEvaluator:
         elif months_with_commits == 2:
             score = 2
             score_description = "2 - committed for two months"
-        elif months_with_commits >= 3:
+        elif months_with_commits == 3:
             score = 3
             score_description = "3 - committed for three months"
         elif months_with_commits == 4:
@@ -1182,19 +1182,19 @@ class ICPProjectEvaluator:
             # Add scoring breakdown at the top
             f.write("SCORING BREAKDOWN\n")
             f.write("-" * 40 + "\n")
-            f.write("commit_activity_score (out of 3)\n")
+            f.write("commit_activity_score (out of 4)\n")
             f.write("dfx_json_score (out of 1)\n")
-            f.write("total_score (out of 4)\n")
+            f.write("total_score (out of 5)\n")
             f.write("-" * 40 + "\n")
-            f.write(f"Average Commit Activity Score: {results_df['commit_activity_score'].mean():.2f}/3\n")
+            f.write(f"Average Commit Activity Score: {results_df['commit_activity_score'].mean():.2f}/4\n")
             f.write(f"Average dfx.json Score: {results_df['dfx_json_score'].mean():.2f}/1\n")
-            f.write(f"Average Total Score: {results_df['total_score'].mean():.2f}/4\n\n")
+            f.write(f"Average Total Score: {results_df['total_score'].mean():.2f}/5\n\n")
             
             print('Writing summary statistics...')
             f.write("SUMMARY STATISTICS\n")
             f.write("-" * 40 + "\n")
-            f.write(f"Average Total Score: {results_df['total_score'].mean():.2f}/4\n")
-            f.write(f"Average Commit Activity Score: {results_df['commit_activity_score'].mean():.2f}/3\n")
+            f.write(f"Average Total Score: {results_df['total_score'].mean():.2f}/5\n")
+            f.write(f"Average Commit Activity Score: {results_df['commit_activity_score'].mean():.2f}/4\n")
             f.write(f"Average dfx.json Score: {results_df['dfx_json_score'].mean():.2f}/1\n\n")
             
             print('Writing top performers...')
@@ -1202,9 +1202,9 @@ class ICPProjectEvaluator:
             f.write("TOP 5 PROJECTS BY TOTAL SCORE\n")
             f.write("-" * 40 + "\n")
             for idx, (_, project) in enumerate(top_projects.iterrows(), 1):
-                f.write(f"{idx}. {project['project_name']} - Score: {project['total_score']}/4\n")
+                f.write(f"{idx}. {project['project_name']} - Score: {project['total_score']}/5\n")
                 f.write(f"   GitHub: {project['github_link']}\n")
-                f.write(f"   Commit Activity: {project['commit_activity_score']}/3\n")
+                f.write(f"   Commit Activity: {project['commit_activity_score']}/4\n")
                 f.write(f"   dfx.json Present: {project['dfx_json_score']}/1\n\n")
             
             print('Writing detailed project evaluations...')
@@ -1215,8 +1215,8 @@ class ICPProjectEvaluator:
                 f.write(f"PROJECT {idx}: {project['project_name']}\n")
                 f.write("-" * 60 + "\n")
                 f.write(f"GitHub Link: {project['github_link']}\n")
-                f.write(f"Total Score: {project['total_score']}/4\n")
-                f.write(f"Commit Activity: {project['commit_activity_score']}/3\n")
+                f.write(f"Total Score: {project['total_score']}/5\n")
+                f.write(f"Commit Activity: {project['commit_activity_score']}/4\n")
                 f.write(f"dfx.json Present: {project['dfx_json_score']}/1\n\n")
                 
                 f.write("Commit Activity Evaluation:\n")
