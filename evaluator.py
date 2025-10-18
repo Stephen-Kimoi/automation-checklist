@@ -37,10 +37,10 @@ class ICPProjectEvaluator:
         )
         
         print("Initializing evaluation period...")
-        # Set the evaluation period to last 4 months (June, July, August, September, October)
+        # Set the evaluation period to last 4 months (July, August, September, October)
         current_date = datetime.now(timezone.utc)
-        self.evaluation_start = datetime(2025, 6, 1, tzinfo=timezone.utc)  # June 1, 2024
-        self.evaluation_end = datetime(2025, 10, 31, tzinfo=timezone.utc)  # October 31, 2024
+        self.evaluation_start = datetime(2025, 7, 1, tzinfo=timezone.utc)  # July 1, 2025
+        self.evaluation_end = datetime(2025, 10, 31, tzinfo=timezone.utc)  # October 31, 2025
         
         # Check GitHub API rate limit status
         self._check_github_rate_limit()
@@ -94,7 +94,7 @@ class ICPProjectEvaluator:
                     raise ValueError(f"No suitable repositories found in organization: {owner}")
             else:
                 # This is a regular repository URL
-            repo_name = parts[github_index + 2]
+                repo_name = parts[github_index + 2]
                 return owner, repo_name
         else:
             raise ValueError(f"Invalid GitHub URL: {repo_url}")
@@ -119,7 +119,7 @@ class ICPProjectEvaluator:
                 })
             
             if not recent_repos:
-        return None
+                return None
 
             # Score repositories based on relevance criteria
             scored_repos = []
@@ -415,7 +415,7 @@ class ICPProjectEvaluator:
             score = 1
             comments = "dfx.json file found - indicates ICP/Dfinity project structure"
         else:
-        score = 0
+            score = 0
             comments = "No dfx.json file found - may not be using standard ICP/Dfinity development tools"
         
         return score, comments
@@ -437,7 +437,6 @@ class ICPProjectEvaluator:
         
         # Define the 4 months we want to analyze
         months = [
-            (datetime(2025, 6, 1, tzinfo=timezone.utc), datetime(2025, 6, 30, 23, 59, 59, tzinfo=timezone.utc), "June 2025"),
             (datetime(2025, 7, 1, tzinfo=timezone.utc), datetime(2025, 7, 31, 23, 59, 59, tzinfo=timezone.utc), "July 2025"),
             (datetime(2025, 8, 1, tzinfo=timezone.utc), datetime(2025, 8, 31, 23, 59, 59, tzinfo=timezone.utc), "August 2025"),
             (datetime(2025, 9, 1, tzinfo=timezone.utc), datetime(2025, 9, 30, 23, 59, 59, tzinfo=timezone.utc), "September 2025"),
@@ -477,19 +476,16 @@ class ICPProjectEvaluator:
             score_description = "0 - no commits"
         elif months_with_commits == 1:
             score = 1
-            score_description = "1 - commits for only one month"
+            score_description = "1 - committed for only one month"
         elif months_with_commits == 2:
             score = 2
-            score_description = "2 - commits for two months"
+            score_description = "2 - committed for two months"
         elif months_with_commits >= 3:
             score = 3
-            score_description = "3 - commits for three months"
+            score_description = "3 - committed for three months"
         elif months_with_commits == 4:
             score = 4
-            score_description = "4 - commits for four months"
-        elif months_with_commits == 5:
-            score = 5
-            score_description = "5 - commits for five months"
+            score_description = "4 - committed for four months"
         
         # Generate monthly summaries
         monthly_summaries = []
@@ -542,11 +538,11 @@ class ICPProjectEvaluator:
             Respond with only the summary:
             """
             
-                response = self.llm.invoke([HumanMessage(content=prompt)])
+            response = self.llm.invoke([HumanMessage(content=prompt)])
             summary = response.content.strip()
             return summary if summary else "Minor updates and fixes"
             
-            except Exception as e:
+        except Exception as e:
             print(f"Error generating monthly summary: {e}")
             return self.generate_monthly_summary_from_commits(monthly_commits, month_name)
 
@@ -1231,4 +1227,4 @@ class ICPProjectEvaluator:
                 
                 f.write("\n" + "=" * 80 + "\n\n")
         
-        print(f"Detailed report saved to: {report_path}") 
+        print(f"Detailed report saved to: {report_path}")
