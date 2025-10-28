@@ -1,0 +1,41 @@
+repo_url
+ATOS-fit:
+https://github.com/khaledzak5/Atos-Fit (Qualification Round)
+    1. No commits found during hackathon period.
+
+https://github.com/Ma7moud12975/ATOS-fit.2/tree/main (National Round) 
+    No commits were found during hackathon period.. No weekly development activity to summarize.
+
+https://github.com/Ma7moud12975/ATOS-fit/tree/main (Regional Round)
+    2 - commits for two weeks. Weekly development summary: Week of 2025-09-08: Implemented a file‑upload capability integrated into the main UI component (index.jsx) and updated the README to document the new feature. Minor updates and bug fixes were also applied across the codebase. Together, these changes add core file‑handling functionality, improve documentation, and enhance overall stability.; Week of 2025-09-15: This week we delivered several minor updates and bug fixes across the codebase, enhancing stability and performance. Existing features were refined for smoother operation, resulting in a more reliable overall experience.; Week of 2025-09-22: Minor updates and fixes.
+
+https://github.com/Ma7moud12975/ATOS-fit (Global Round)
+
+coown-box:
+https://github.com/coown-box (Qualification Round)
+    1. https://github.com/coown-box/public (No commits found during hackathon period.)
+    2. https://github.com/coown-box/COOWN_UI/ (Commits found during hackathon period: https://github.com/coown-box/COOWN_UI/commits/main/?since=2025-07-01&until=2025-07-31)
+
+https://github.com/coown-box (National Round)
+   1. https://github.com/coown-box/public/commits/main/?since=2025-08-01&until=2025-08-31: only updated README durin hackathon period 
+
+https://github.com/coown-box (Regional Round)
+   1. No commits found during the hackathon period.
+
+https://github.com/coown-box (Global Round)
+
+blocktrace-app:
+https://github.com/zatchone/blocktrace-app (Qualification Round)
+    Although there are only 6 commits during the hackathon period, the recent commit messages suggest that some meaningful work was done. However, the number of commits is relatively low, indicating a lack of consistent development activity. The commit messages are also quite varied, ranging from minor changes (e.g., "change in readme") to more substantial changes (e.g., "✨ 2050-style Track/Product UI + backend cleanup"). Overall, the commit activity is fair, but could be more active and consistent throughout the hackathon period.
+
+https://github.com/zatchone/blocktrace-app (National Round)
+    Weekly development summary: Week of 2025-08-15: A new feature, BlockTrace, was built this week, providing a tamper-proof supply chain tracking platform with real-time ESG scoring and consumer trust passports. The README.md file was significantly updated to introduce this new feature, including problem statement, solution overview, and key benefits.
+
+https://github.com/zatchone/blocktrace-app (Regional Round)
+    1 - commits for only one week. Weekly development summary: Week of 2025-09-08: This week we introduced advanced ICP capabilities—including HTTP outcalls for real‑time supplier verification, automated ESG timers, t‑ECDSA cross‑chain verification, and an ESG‑integrated PDF passport export with certificate download—while also launching professional‑grade pages (About, Features, Pricing, Demo, Roadmap) with updated branding, comprehensive WCHL25 documentation, and architecture diagrams. We refined core functionality by fixing NFT ID handling, enhancing backend error handling, caching, and UI/UX consistency, and applied a series of minor updates and bug fixes. Together, these changes make the platform market‑ready, improve reliability, and support revenue‑generation and acquisition strategies.; Week of 2025-09-15: The week focused on finalizing mainnet deployment: the README was updated with live URLs, canister IDs, deployment status, revenue projections, and technical challenge summaries, and two architecture diagrams (System Architecture.png, USER_FLOW.png) plus a canister_ids.json file were added. In the backend, the ECDSA key reference was switched from a test key to the production “key_1”, preparing the canister for live operation. These changes move the project from hackathon prototype to a production‑ready, publicly accessible deployment.; Week of 2025-09-22: The week focused on finalizing mainnet deployment: the README was updated with live URLs, canister IDs, deployment status, revenue projections, and technical challenge summaries, and two architecture diagrams (System Architecture.png, USER_FLOW.png) plus a canister_ids.json file were added. In the backend, the ECDSA key reference was switched from a test key to the production “key_1”, preparing the canister for live operation. These changes move the project from hackathon prototype to a production‑ready, publicly accessible deployment.   
+    
+https://github.com/zatchone/global-bt (Global Round) 
+
+
+
+
